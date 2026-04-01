@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — UX/UI Design</title>
+<!-- <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"> -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* =============================================
+     COLORS — عدّلي هنا فقط
+     ============================================= */
+  :root {
+    /* background: linear-gradient(135deg, #000000, #12003e); */
+    /* --color-card: #ffffff; */
+    /* --color-card: #3a095e; */
+    /* --color-card: #7b54b3;
+    --color-border: #3D2080;
+    --color-border-hover: #6040CC; */
+    --color-card: #1A0A3D;
+    --color-border: #4A2D9E;
+    --color-border-hover: grey;
+
+    --color-text: white;
+    --color-text-muted: #888888;
+    --color-text-hint: #bbbbbb;
+    /* --color-border: #e8e8e4; */
+    /* --color-border: #12003e; */
+
+    /* --color-border-hover: #bbbbbb; */
+    /* --color-border-hover: #6040CC; */
+
+    --color-accent: #534AB7;
+
+    /* ألوان خلفية كل بوكس */
+    /*--thumb-1: #EEEDFE;
+    --thumb-2: #E1F5EE;
+    --thumb-3: #FAECE7;
+    --thumb-4: #E6F1FB;*/
+    /* --thumb-1: #f4e1e9;  بنفسجي غامق */
+    /* --thumb-2: #f4e1e9;  نيلي */
+    /* --thumb-3: #f4e1e9;  بنفسجي عميق */
+    /* --thumb-4: #f4e1e9;  كحلي */
+    /* --thumb-1: #3D1F8A;
+    --thumb-2: #3D1F8A;
+    --thumb-3: #3D1F8A;
+    --thumb-4: #3D1F8A; */
+    --thumb-1: #473676;
+    --thumb-2: #473676;
+    --thumb-3: #473676;
+    --thumb-4: #473676;
+
+    /* ألوان الـ badge لكل مشروع */
+    /*--badge-1-bg: #CECBF6; --badge-1-text: #3C3489;
+    --badge-2-bg: #9FE1CB; --badge-2-text: #085041;
+    --badge-3-bg: #F5C4B3; --badge-3-text: #712B13;
+    --badge-4-bg: #B5D4F4; --badge-4-text: #0C447C;*/
+    --badge-1-bg: #4A2C8A; --badge-1-text: #D4B8FF;
+    --badge-2-bg: #4A2C8A; --badge-2-text: #D4B8FF;
+    --badge-3-bg: #4A2C8A; --badge-3-text: #D4B8FF;
+    --badge-4-bg: #4A2C8A; --badge-4-text: #D4B8FF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    /* font-family: 'Outfit', sans-serif; */
+    font-family: 'Cormorant Garamond', serif;
+    background: linear-gradient(135deg, #000000, #12003e);
+    color: var(--color-text);
+    padding: 2.5rem 2rem;
+    min-height: 100vh;
+    
+  }
+
+  /* =============================================
+     HEADER
+     ============================================= */
+  .header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  /* غيّري "Portfolio" لاسمك هنا */
+  
+  .logo {
+    
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--color-text);
+  }
+
+  .tagline {
+    font-size: 0.75rem;
+    color: var(--color-text-hint);
+    letter-spacing: 0.06em;
+  }
+
+  .divider-top {
+    height: 0.5px;
+    background: var(--color-border-hover);
+    margin: 1rem 0 2rem;
+  }
+
+  /* =============================================
+     GRID
+     ============================================= */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.25rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  
+
+  .item {
+    background: var(--color-card);
+    border: 0.5px solid var(--color-border);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.22s, border-color 0.22s;
+  }
+
+  .item:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-border-hover);
+  }
+
+  /* =============================================
+     THUMBNAIL
+     ============================================= */
+  .thumb {
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* صورة الـ thumbnail — ضعي src للصورة */
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+  }
+
+  .thumb-icon {
+    font-size: 3rem;
+    z-index: 1;
+  }
+
+  .t1 { background: var(--thumb-1); }
+  .t2 { background: var(--thumb-2); }
+  .t3 { background: var(--thumb-3); }
+  .t4 { background: var(--thumb-4); }
+
+  .badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+    z-index: 2;
+  }
+
+  .b1 { background: var(--badge-1-bg); color: var(--badge-1-text); }
+  .b2 { background: var(--badge-2-bg); color: var(--badge-2-text); }
+  .b3 { background: var(--badge-3-bg); color: var(--badge-3-text); }
+  .b4 { background: var(--badge-4-bg); color: var(--badge-4-text); }
+
+  /* =============================================
+     CARD INFO
+     ============================================= */
+  .info {
+    padding: 1.1rem 1.25rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0.5px solid var(--color-border);
+  }
+
+  .title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--color-text);
+  }
+
+  .arrow {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 0.5px solid var(--color-border-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    transition: background 0.2s, color 0.2s;
+    flex-shrink: 0;
+  }
+
+  .item:hover .arrow {
+    background: var(--color-text);
+    color: var(--color-card);
+  }
+
+  /* =============================================
+     DETAIL PAGE
+     ============================================= */
+  .detail {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--color-bg);
+    z-index: 50;
+    overflow-y: auto;
+  }
+
+  .detail.open { display: block; }
+
+  .detail-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    color: var(--color-text-hint);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .back:hover { color: var(--color-text); }
+
+  .d-badge {
+    display: inline-block;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+
+  .d-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+    color: var(--color-text);
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-hint);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .about-text {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--color-text-muted);
+    font-weight: 300;
+    border-left: 1.5px solid var(--color-border-hover);
+    padding-left: 1.25rem;
+  }
+
+  .divider { height: 0.5px; background: var(--color-border); margin: 2rem 0; }
+
+  /* =============================================
+     IMAGES GRID (في صفحة التفاصيل)
+     ============================================= */
+  .images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .images-grid img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 0.5px solid var(--color-border);
+  }
+</style>
+</head>
+<body>
+
+<!-- =============================================
+     HOME PAGE
+     ============================================= -->
+<div id="home">
+
+  <div class="header">
+    <!-- غيّري "Portfolio" لاسمك -->
+    <span class="tagline">Latifah Alamer</span>
+    <span class="tagline">UI Design</span>
+  </div>
+  <div class="divider-top"></div>
+
+  <div class="grid">
+
+    <!-- ============ مشروع 1: فطين ============ -->
+    <div class="item" onclick="openDetail('p1')">
+      <div class="thumb t1">
+        <!--
+          لإضافة صورة: احذفي الـ span وأضيفي:
+          <img src="اسم_الصورة.jpg" alt="فطين">
+        -->
+        
+        <img src="Fateen1.png" alt="فطين">
+        <!-- <span class="badge b1">UX/UI Case Study</span> -->
+      </div>
+      <div class="info">
+        <span class="title">Fateen</span>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+
+    <!-- ============ مشروع 2: أملاك ============ -->
+    <div class="item" onclick="openDetail('p2')">
+      <div class="thumb t2">
+        <!--
+          لإضافة صورة: احذفي الـ span وأضيفي:
+          <img src="اسم_الصورة.jpg" alt="أملاك">
+        -->
+        <img src="Amlak5.png" alt="املاك"style="width: 300px; ">
+        <!-- <span class="badge b2">UX/UI Case Study</span> -->
+      </div>
+      <div class="info">
+        <span class="title">AMLAK</span>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+
+    <!-- ============ مشروع 3: Skin Care ============ -->
+    <div class="item" onclick="openDetail('p3')">
+      <div class="thumb t3">
+        <!--
+          لإضافة صورة: احذفي الـ span وأضيفي:
+          <img src="اسم_الصورة.jpg" alt="Skin Care">
+        -->
+        <img src="SkinCare.png" alt="SkinCare">
+        <!-- <span class="badge b3">UX/UI Case Study</span> -->
+      </div>
+      <div class="info">
+        <span class="title">Beauty</span>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+
+    <!-- ============ مشروع 4: سكنى ============ -->
+    <div class="item" onclick="openDetail('p4')">
+      <div class="thumb t4">
+        <!--
+          لإضافة صورة: احذفي الـ span وأضيفي:
+          <img src="اسم_الصورة.jpg" alt="سكنى">
+        -->
+        <img src="Sukna3.png" alt="سكنى">
+        <!-- <span class="badge b4">UX/UI Case Study</span> -->
+      </div>
+      <div class="info">
+        <span class="title">Sukna</span>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+
+    <!-- ============ مشروع 5: Greenery ============ -->
+<div class="item" onclick="openDetail('p5')">
+  <div class="thumb t1">
+    <img src="Greenery.png" alt="Greenery" style="object-fit: cover; object-position: center 23%;">
+  </div>
+  <div class="info">
+    <span class="title">Greenery</span>
+    <span class="arrow">→</span>
+  </div>
+ </div>
+
+
+  </div>
+</div>
+
+
+<!-- =============================================
+     DETAIL: فطين
+     ============================================= -->
+<div class="detail" id="p1">
+  <div class="detail-inner">
+    <a class="back" onclick="closeDetail()">← back</a>
+    <!-- <div class="d-badge" style="background:var(--badge-1-bg);color:var(--badge-1-text)">UX/UI Case Study</div> -->
+    <div class="d-title">Fateen</div>
+
+    <div class="section-label">About</div>
+    <p class="about-text">Fateen is a mobile application designed to tackle everyday financial challenges from price inflation and accumulated debts to the lack of spending discipline. The app takes a gamified approach to personal finance, making saving money an engaging and rewarding experience. Users can set monthly spending and saving goals, earn reward points for hitting their targets, compete with friends on leaderboards, and receive personalized financial analysis all in one place.</p>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Prototype</div>
+    <!-- <div class="images-grid"> -->
+      <!--
+        أضيفي صور المشروع هنا:
+        <img src="fateen-1.jpg" alt="Fateen screen 1">
+        <img src="fateen-2.jpg" alt="Fateen screen 2">
+      -->
+        <!-- <div class="plash-screens">
+          <img src="Fateenp1.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+          <img src="Fateenp2.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        </div> -->
+
+        <div style="position: relative; min-height: 300px; direction: ltr;">
+
+          <!-- النص يسار -->
+          <div style="width: 50%;  padding-top: 90px; padding-left: 90px;">
+              <p style="font-size: 1.7rem; line-height: 1.9; line-height: 1.9; color: var(--color-text-muted); font-weight: 300;">
+                Splach Screens
+              </p>
+          </div>
+
+            <!-- الصور أقصى اليمين -->
+            <div style="position: absolute; top: 0; right: 0; display: flex; gap: 1rem; align-items: flex-start;">
+                <img src="Fateenp1.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Fateenp2.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+            </div>
+        </div>
+
+        <div style="position: relative; min-height: 300px; direction: rtl ;padding-top: 40px; padding-right: 20%;">
+
+              <!-- النص يسار -->
+            <div style="width: 90%; padding-right: 150px; ">
+                <p style="font-size: 1.5rem; line-height: 1.9; color: var(--color-text-muted); font-weight: 300;">
+                  Onboarding Screens
+                </p>
+            </div>
+              <!-- الصور أقصى اليمين -->
+            <div style="top: 20; right: 20; display: flex; gap: 1rem; align-items: flex-start;padding-right: 20px;">
+                <img src="Fateenp5.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Fateenp4.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+                <img src="Fateenp3.png" alt="splash 1" style="width: 140px; height: auto;">
+
+            </div>
+           
+        </div>
+
+
+        <div style="position: relative; min-height: 300px; direction: ltr;">
+
+
+            <!-- الصور أقصى اليمين -->
+            <div style="position: absolute; top: 0; right: 0; display: flex; gap: 1rem; align-items: flex-start;">
+                <img src="Fateenp6.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Fateenp7.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+            </div>
+
+            <!-- النص يسار -->
+          <div style="width: 50%;  padding-top: 90px; padding-left: 90px;">
+              <p style="font-size: 1.7rem; line-height: 1.9; line-height: 1.9; color: var(--color-text-muted); font-weight: 300;">
+                Sign in
+              </p>
+          </div>
+        </div>
+
+        <div style="position: relative; min-height: 300px; direction: ltr ;padding-top: 40px; padding-right: 20%;">
+
+              <!-- النص يسار -->
+            <div style="width: 90%; padding-left: 160px; ">
+                <p style="font-size: 1.5rem; line-height: 1.9; color: var(--color-text-muted); font-weight: 300;">
+                Core Screens
+                </p>
+            </div>
+              <!-- الصور أقصى اليمين -->
+            <div style="top: 20; right: 20; display: flex; gap: 1rem; align-items: flex-start;padding-right: 1000px;">
+                <img src="Fateenp8.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Fateenp9.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+                <img src="Fateenp10.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Fateenp11.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+
+
+            </div>
+           
+        </div>
+
+        <div style="position: relative; min-height: 300px; direction: ltr ;padding-top: 40px; padding-right: 20%;">
+
+              <!-- الصور أقصى اليمين -->
+            <div style="top: 20; right: 20; display: flex; gap: 1rem; align-items: flex-start;padding-right: 1000px;">
+                <img src="Fateenp12.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Fateenp13.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+                <img src="Fateenp15.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Fateenp14.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+              
+
+
+            </div>
+           
+        </div>
+        <img src="Fateenp16.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+
+
+      <!-- <img src="Fateenp5.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+      <img src="Fateenp6.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+      <img src="Fateenp7.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+      <img src="Fateenp8.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+      <img src="Fateenp9.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+      <img src="Fateenp10.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+      <img src="Fateenp11.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+      <img src="Fateenp12.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+      <img src="Fateenp13.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+      <img src="Fateenp14.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+      <img src="Fateenp15.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+      <img src="Fateenp16.png" alt="فطين بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;"> -->
+      
+
+
+    <!-- </div> -->
+  </div>
+</div>
+
+
+<!-- =============================================
+     DETAIL: أملاك
+     ============================================= -->
+<div class="detail" id="p2">
+  <div class="detail-inner">
+    <a class="back" onclick="closeDetail()">← back</a>
+    <!-- <div class="d-badge" style="background:var(--badge-2-bg);color:var(--badge-2-text)">UX/UI Case Study</div> -->
+    <div class="d-title">Amlak</div>
+
+    <div class="section-label">About</div>
+    <p class="about-text">Amlak is a real estate platform designed to simplify the property search experience. Whether you're looking to buy or rent, the app connects users with the most relevant listings based on their location surfacing nearby properties alongside detailed information about available services, amenities, and the listing owner. Built to make real estate discovery effortless, Amlak brings everything you need to evaluate a property into one clear and accessible place.</p>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Prototype</div>
+    <div class="images-grid">
+      <!--
+        أضيفي صور المشروع هنا:
+        <img src="amlak-1.jpg" alt="Amlak screen 1">
+      -->
+      <img src="Amlakp3.png" alt="املاك بروتوتايب" style="width: 150%; height:auto; object-fit: cover; object-position: top;">
+      <br>
+      <img src="Amlakp2.png" alt="املاك بروتوتايب" style="width: 150%; height:auto; object-fit: cover; object-position: top;">
+      <br>
+      <img src="Amlakp4.png" alt="املاك بروتوتايب" style="width: 150%; height:auto; object-fit: cover; object-position: top;">
+
+
+
+    </div>
+  </div>
+</div>
+
+
+<!-- =============================================
+     DETAIL: Skin Care
+     ============================================= -->
+<div class="detail" id="p3">
+  <div class="detail-inner">
+    <a class="back" onclick="closeDetail()">← back</a>
+    <!-- <div class="d-badge" style="background:var(--badge-3-bg);color:var(--badge-3-text)">UX/UI Case Study</div> -->
+    <div class="d-title">Beauty</div>
+
+    <div class="section-label">About</div>
+    <p class="about-text">Beauty is a dedicated e-commerce platform for skincare enthusiasts, offering a curated selection of products including serums, moisturizers, lip balms, face washes, and face masks. Each product is presented with a detailed description to help users make informed choices that suit their skin's needs. Designed with simplicity and clarity in mind, the platform creates a smooth and enjoyable shopping experience from discovery to purchase.</p>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Prototype</div>
+    <div class="images-grid">
+      <img src="Skinp1.png" alt="سكن بروتوتايب" style="width: 300%; height:auto; object-fit: cover; object-position: top;">
+
+    </div>
+  </div>
+</div>
+
+
+<!-- =============================================
+     DETAIL: سكنى
+     ============================================= -->
+<div class="detail" id="p4">
+  <div class="detail-inner">
+    <a class="back" onclick="closeDetail()">← back</a>
+    <!-- <div class="d-badge" style="background:var(--badge-4-bg);color:var(--badge-4-text)">UX/UI Case Study</div> -->
+    <div class="d-title">Sukna</div>
+
+    <div class="section-label">About</div>
+    <p class="about-text">The SUKNA Property Rental Application is a mobile platform crafted for the property rental process, with the primary goal of providing effective and user-friendly solutions to connect property owners with potential tenants. Designed to be a comprehensive and accessible tool, this app facilitates the seamless discovery, and evaluation of rental properties, enhancing the experience for users in the properties market.</p>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Prototype</div>
+    
+      <!--
+        أضيفي صور المشروع هنا:
+        <img src="sukna-1.jpg" alt="Sukna screen 1">
+      -->
+
+      <div style="position: relative; min-height: 300px; direction: rtl ;padding-top: 40px; padding-right: 20%;">
+
+              <!-- النص يسار -->
+            <div style="width: 90%; padding-right: 149px; ">
+                <p style="font-size: 1.5rem; line-height: 1.9; color: var(--color-text-muted); font-weight: 300;">
+                  Splash Screens
+                </p>
+            </div>
+              <!-- الصور أقصى اليمين -->
+            <div style="top: 20; right: 20; display: flex; gap: 1rem; align-items: flex-start;padding-right: 20px;">
+                <img src="Suknap1 (2).png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Suknap2 (2).png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+                <img src="Suknap3.png" alt="splash 1" style="width: 140px; height: auto;">
+
+            </div>
+           
+        </div>
+
+
+        <!-- Sign up -->
+        <div style="position: relative; min-height: 300px; direction: rtl ;padding-top: 40px; padding-right: 20%;">
+
+              <!-- النص يسار -->
+            <div style="width: 90%; padding-right: 120px; ">
+                <p style="font-size: 1.5rem; line-height: 1.9; color: var(--color-text-muted); font-weight: 300;">
+                 Sign in & Sign up
+                </p>
+            </div>
+              <!-- الصور أقصى اليمين -->
+            <div style="top: 20; right: 20; display: flex; gap: 1rem; align-items: flex-start;padding-right: 20px;">
+                <img src="Suknap5.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Suknap4.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+                  <img src="Suknap18.png" alt="splash 2" style="width: 140px; height: auto;">
+
+
+            </div>
+           
+        </div>
+        <!-- Forget Pass  -->
+        <div style="position: relative; min-height: 300px; direction: rtl ;padding-top: 40px; padding-right: 20%;">
+
+              <!-- النص يسار -->
+            <div style="width: 90%; padding-right: 200px; ">
+                <p style="font-size: 1.5rem; line-height: 1.9; color: var(--color-text-muted); font-weight: 300;">
+                  Forget Password
+                </p>
+            </div>
+              <!-- الصور أقصى اليمين -->
+            <div style="top: 20; right: 20; display: flex; gap: 1rem; align-items: flex-start;padding-right: 20px;">
+                <img src="Suknap7.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Suknap6.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+
+            </div>
+           
+        </div>
+
+        <!-- Core Screens -->
+         <div style="position: relative; min-height: 300px; direction: ltr ;padding-top: 40px; padding-right: 20%;">
+
+              <!-- النص يسار -->
+            <div style="width: 90%; padding-left: 160px; ">
+                <p style="font-size: 1.5rem; line-height: 1.9; color: var(--color-text-muted); font-weight: 300;">
+                Core Screens
+                </p>
+            </div>
+              <!-- الصور أقصى اليمين -->
+            <div style="top: 20; right: 20; display: flex; gap: 1rem; align-items: flex-start;padding-right: 1000px;">
+                <img src="Suknap8.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Suknap9.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+                <img src="Suknap10.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Suknap11.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+
+
+            </div>
+           
+        </div>
+
+        <!-- Core Screens -->
+         <div style="position: relative; min-height: 300px; direction: ltr ;padding-top: 40px; padding-right: 20%;">
+
+              <!-- النص يسار -->
+            <div style="width: 90%; padding-left: 160px; ">
+                <p style="font-size: 1.5rem; line-height: 1.9; color: var(--color-text-muted); font-weight: 300;">
+                </p>
+            </div>
+              <!-- الصور أقصى اليمين -->
+            <div style="top: 20; right: 20; display: flex; gap: 1rem; align-items: flex-start;padding-right: 1000px;">
+                <img src="Suknap12.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Suknap13.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+                <img src="Suknap14.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Suknap15.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+
+
+            </div>
+           
+        </div>
+        <div style="position: relative; min-height: 300px; direction: ltr ;padding-top: 40px; padding-right: 20%;">
+
+              <!-- النص يسار -->
+            <div style="width: 90%; padding-left: 160px; ">
+                <p style="font-size: 1.5rem; line-height: 1.9; color: var(--color-text-muted); font-weight: 300;">
+                </p>
+            </div>
+              <!-- الصور أقصى اليمين -->
+            <div style="top: 20; right: 20; display: flex; gap: 1rem; align-items: flex-start;padding-right: 1000px;">
+                <img src="Suknap17.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Suknap19.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+                <img src="Suknap20.png" alt="splash 1" style="width: 140px; height: auto;">
+
+
+            </div>
+           
+        </div>
+
+
+
+      
+        <!-- <img src="Suknap1 (2).png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap2 (2).png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap3.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap4.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap5.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap6.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap7.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap8.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap9.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap10.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap11.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap12.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap13.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap14.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap15.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap16.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap17.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap19.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;">
+        <img src="Suknap20.png" alt="سكنى بروتوتايب" style="width: 50%; height:auto; object-fit: cover; object-position: top;"> -->
+
+
+     
+      
+    
+  </div>
+</div>
+
+  <!-- =============================================
+      DETAIL: Greenery
+      ============================================= -->
+<div class="detail" id="p5">
+  <div class="detail-inner">
+    <a class="back" onclick="closeDetail()">← back</a>
+    <div class="d-title">Greenery</div>
+
+    <div class="section-label">About</div>
+    <p class="about-text">Greenery is a plant care website designed to help users discover and understand both indoor and outdoor plants. Each plant features a detailed profile including care instructions, ideal temperature ranges, watering schedules, and a full description making it easy for anyone to find the right plant and keep it thriving.</p>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Prototype</div>
+    
+      <!--
+        أضيفي صور المشروع هنا:
+      -->
+        <div style="position: relative; min-height: 300px; direction: ltr;">
+
+
+            <!-- الصور أقصى اليمين -->
+            <div style="position: absolute; top: 0; right: 0; display: flex; gap: 1rem; align-items: flex-start;">
+                <img src="Greeneryp1.png" alt="splash 1" style="width: 140px; height: auto;">
+                <!-- <img src="Greeneryp1.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;"> -->
+            </div>
+
+            <!-- النص يسار -->
+          <div style="width: 50%;  padding-top: 90px; padding-left: 90px;">
+              <p style="font-size: 1.7rem; line-height: 1.9; line-height: 1.9; color: var(--color-text-muted); font-weight: 300;">
+                Splash Screen
+              </p>
+          </div>
+        </div>
+
+        <div style="position: relative; min-height: 300px; direction: ltr;">
+
+
+            <!-- الصور أقصى اليمين -->
+            <div style="position: absolute; top: 0; right: 0; display: flex; gap: 1rem; align-items: flex-start;">
+                <img src="Greeneryp2.png" alt="splash 1" style="width: 140px; height: auto;">
+                <img src="Greeneryp3.png" alt="splash 2" style="width: 140px; height: auto; margin-top: 40px;">
+            </div>
+
+            <!-- النص يسار -->
+          <div style="width: 50%;  padding-top: 90px; padding-left: 90px;">
+              <p style="font-size: 1.7rem; line-height: 1.9; line-height: 1.9; color: var(--color-text-muted); font-weight: 300;">
+                Core Screens
+              </p>
+          </div>
+        </div>
+
+        
+    
+  </div>
+</div>
+
+<script>
+  function openDetail(id) {
+    document.getElementById('home').style.display = 'none';
+    document.getElementById(id).classList.add('open');
+    window.scrollTo(0, 0);
+  }
+
+  function closeDetail() {
+    document.querySelectorAll('.detail').forEach(d => d.classList.remove('open'));
+    document.getElementById('home').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+</script>
+
+</body>
+</html>
